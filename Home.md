@@ -3,8 +3,10 @@ Manual de utilização da API
 
 base para o controller utilizado como restful api em projetos da dynamika, verificar documentação sobre o funcionamento para o consumo de dados.
 
- * master link: https://crpsp.org/api
- * develop link: http://crpsp.rodrigo.dynamika.com.br:8080/api
+## Serviços
+lista de projetos compatíveis com a API:
+
+* **CRP-SP:** https://crpsp.org/api
 
 ### Utilização
 
@@ -40,12 +42,12 @@ request | `name` | `code` | `status`
 ## Visualização
 retorna os registros, o parametro `modulo` é obrigatório se estiver faltando ou não for autorizado vai ocorrer um erro.
 
-request | `name` | `code` | `status` 
-:------ | ------ | ------ | -------
-/api/view | Bad Request | 0 | 400 
-/api/view?modulo=usuario | Forbiden | 0 | 403 
-/api/view?modulo=noticia | View | 1 | 200 
-/api/view?modulo=noticia&limit=5 | View | 1 | 200 
+request | `name` | `code` | `status`|
+:------ | ------ | ------ | ------- |
+/api/view | Bad Request | 0 | 400 |
+/api/view?modulo=usuario | Forbiden | 0 | 403 |
+/api/view?modulo=noticia | View | 1 | 200 |
+/api/view?modulo=noticia&limit=5 | View | 1 | 200 |
 
 
 ```JSON
@@ -93,7 +95,7 @@ request |
 
 ### Apenas arquivos
 **Parametros de Entrada:**
- * `size` (obrigatório, padrão é `thumb_`) tamanho das imagens (`original_`, `maior_` `media_`, `thumb_`)
+ * `size` (opcional, padrão é `thumb_`) tamanho das imagens (`original_`, `maior_` `media_`, `thumb_`)
  * `id` (obrigatório) registro
 
 request | `name` | `code` | `status` 
@@ -102,5 +104,5 @@ request | `name` | `code` | `status`
 /api/files?modulo=noticia&id=555&size=original_ | Files | 1 | 200 
 
 ```JSON
-{"name":"Api/Files","message":"Concluído com sucesso!","code":1,"status":200,"type":"yii\\web\\Application","data":[{"id":3230,"arquivo":"X_psrRaUva2uDgjIuMAECgQp_fcf-GHj.JPG","tipo_mime":"image/jpeg","tamanho":"190512","nome_original":"08.JPG","legenda":null,"posicao":1,"data_publicacao":"25/10/2019","tipo":"I","ativo":true,"data_criacao":"25/10/2019 18:06:45","data_modificacao":"25/10/2019 18:06:45","id_arquivo_categoria":null,"prefix":"thumb_","url":"/uploads/noticia/3230/thumb_X_psrRaUva2uDgjIuMAECgQp_fcf-GHj.JPG"}],"count":1}
+{"name":"Files","message":"Concluído com sucesso!","code":1,"status":200,"type":"yii\\web\\Application","data":[{"local":"arquivos","url":"https://crpsp.org/uploads/noticia/3820/original_VbWlnRBvaU3o6bgQUxTmW5toLwar3poW.png"}],"count":1}
 ```
