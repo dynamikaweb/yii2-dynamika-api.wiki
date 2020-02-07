@@ -68,3 +68,22 @@ para utilizar a api deve ser fazer uma requisição `get` que pode ser configura
 | `success` | boolean | Sucesso na requisição |  
 | `count` | integer | Quantidade de registros |  
 | `data` | array |  Dados obtidos | 
+
+
+## Requisições ##
+
+exemplificações de como podem ser feitas as requisições para API, e demonstração dos resultados obtidos. 
+
+### Api/Status ###
+request | code | Descrição | 
+:------ | ---- | :-------- | 
+/api | 200 | Verificar estado de funcionamento da API |
+
+```JSON 
+"success": true,
+"count": 0,
+"data": {
+    "message": "API está funcionando!"
+}
+```
+
