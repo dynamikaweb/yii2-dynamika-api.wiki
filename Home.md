@@ -42,9 +42,29 @@ para utilizar a api deve ser fazer uma requisição `get` que pode ser configura
 | `modulo`| string | *(obrigatório)* | [Model](https://www.yiiframework.com/doc/guide/2.0/pt-br/structure-models) pretendido buscar informações|
 | `files` | boolean | `false` | Exibir arquivos vinculados ao modulo |
 | `page` | integer | `1` | [Pagina](https://www.yiiframework.com/doc/guide/2.0/pt-br/output-pagination) da requisição |
-| `limit` | integer `1` | Numero de registros por pagina |
+| `limit` | integer  | `1` | Numero de registros por pagina |
 | `size` | string | `"mid_"` | [Tamanho das Imagens](#) |  
 | `sort` | string | `"id"` | [Ordenação dos Registros](#) |  
 | `id` | integer |  | Alias para [**ModelSearch[id]**](#) |  
+| `suppress_response_code` | boolean | `false` | Suprimir status code e retornar Http Response 200 | 
 
+### Observações ### 
+ * **`modulo`** obrigatório para requisição de dados na API
+ * **`suppress_response_code`** caso optar por suprimir erros no status code, você ainda pode obter o HTTP Code pelos dados do Json 
+```JSON
+"success": false,
+"count": 0,
+"data": {
+    "name": "Forbidden",
+    "message": "Não autorizado!",
+    "code": 0,
+    "status": 403 <---
+}
+```
 
+## Parametros de Saida ##
+| Parametro | Formato | Descrição |
+| :-------- | ------- | :-------- | 
+| `success` | boolean | Sucesso na requisição |  
+| `count` | integer | Quantidade de registros |  
+| `data` | array |  Dados obtidos | 
