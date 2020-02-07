@@ -67,7 +67,7 @@ para utilizar a api deve ser fazer uma requisição `get` que pode ser configura
 | :-------- | ------- | :-------- | 
 | `success` | boolean | Sucesso na requisição |  
 | `count` | integer | Quantidade de registros |  
-| `data` | array |  Dados obtidos | 
+| `data` | mixed |  Dados obtidos | 
 
 
 ## Requisições ##
@@ -79,7 +79,7 @@ request | code | Descrição |
 :------ | ---- | :-------- | 
 /api | 200 | Verificar estado de funcionamento da API |
 
-```JSON 
+```
 "success": true,
 "count": 0,
 "data": {
@@ -87,3 +87,71 @@ request | code | Descrição |
 }
 ```
 
+### Api/Info *(em desenvolvimento)* ###
+request | code | Descrição | 
+:------ | ---- | :-------- | 
+/api/info | 200 | Dados sobre o funcionamento da API |
+
+```
+"success": true,
+"count": 0,
+"data": {
+    ...
+}
+```
+
+### Api/View ## 
+Visualização de registros do projeto
+
+request | code | Descrição | 
+:------ | ---- | :-------- | 
+/api/view | 400 | Requisição incompleta  |
+/api/view?modulo=usuario | 403 | Modulo não autorizado|
+/api/view?modulo=noticia | 200 | Registro único |
+/api/view?modulo=noticia&limit=5 | 200 | Múltiplos registros |
+
+* **1** Requisição incompleta 
+```
+"success": false,
+"count": 0,
+"data": {
+    "name":" Bad Request",
+    "message": "Parâmetros obrigatórios ausentes: modulo",
+    "code": 0,
+    "status": 400
+}
+```
+* **2** Não autorizado
+```
+"success": false,
+"count": 0,
+"data": {
+    "name":" Forbidden",
+    "message": "Não autorizado!",
+    "code": 0,
+    "status": 403
+}
+````
+* **3** Registro unico
+```
+"success": true,
+"count": 1,
+"data": [
+    {
+        "id":2442,
+        ...
+    }
+]
+```
+* **4** Múltiplos registros
+```
+"success": true,
+"count": 5,
+"data": [
+    {
+        "id":2442,
+        ...
+    },
+    ...
+]
+```
