@@ -1,108 +1,50 @@
 Manual de utilização da API
-===================
+===========================
+> **Aviso!** está api é de exclusividade de _Dynamika Soluções Web LTDA_ e só funcionara em projetos utilizando a estrutura da mesma, o código fonte demostrado está documentado para utilização de terceiros sobre o consumo e funcionamento do serviço, não deve ser possível instalar em outra estrutura!
 
-base para o controller utilizado como restful api em projetos da dynamika, verificar documentação sobre o funcionamento para o consumo de dados.
+# Geral #
+Este serviço [restfull](https://www.yiiframework.com/doc/guide/2.0/pt-br/rest-resources) funciona como uma extensão projetos que utilizam o framework [YII2](https://www.yiiframework.com), permite que terceiros possam acessar de formas simples os dados da aplicação, e possa utilizar em outros projetos.
 
-## Serviços
-lista de projetos compatíveis com a API:
+## Diagrama UML ##
 
-* **CRP-SP:** https://crpsp.org/api
+![diagrama_uml](https://cdn.discordapp.com/attachments/268884978132058112/675419324206546996/uml.png)
 
-### Utilização
+### Ciclo de Vida ###
 
-**Parametros de Entrada:**
- * `modulo` (obrigatório em view) modulo onde sera feito a consulta
- * `limit` (padrão: 1) limite de registros
- * `files` (padrão: 0) utilizar arquivos
- * `page` (padrão: 1) pagina de registros
- * `size` tamanho das imagens
- * `sort` ordenação dos registros 
- * `id` alias mais simples de  ***Modulo*Search[id]**
+ * **Requisição** um aplicativo de terceiros faz uma solicitação de dados para o projeto
+ * **Processamento** o [Controller](https://www.yiiframework.com/doc/guide/2.0/pt-br/structure-controllers) da API utiliza esta extensão para processar os a requisição
+ * **Busca** Conforme o [*modulo*](https://www.yiiframework.com/doc/guide/2.0/pt-br/structure-models) solicitado é feito uma [busca](https://www.yiiframework.com/doc/guide/2.0/pt-br/db-active-record) pelos registros
+ * **Saida** Os resultados obtidos após serem processados são apresentados em json
 
-**Parametros de Saida:**
- * `name` Tipo da Saida
- * `message` Relatório da consulta
- * `code` 1 se existir algum dado em `data`
- * `status` codigo de estado da requisição (http code)
- * `type` class
- * `data` dados para consumo
- * `count` contagem de registros
+### Legenda ###
+| Simbolo | Descrição |
+| ------- | :------ |
+| ![resultado](https://cdn.discordapp.com/attachments/268884978132058112/675420359511506953/flecha_1.png) | resultado |
+| ![request](https://cdn.discordapp.com/attachments/268884978132058112/675420361491349504/flecha_2.png) | requisição |
 
-<br/><br/>
-## Disponibilidade
-sempre retorna `"data":true` enquanto à api estiver em funcionado. 
+## Framework Yii2 ##
 
-request | `name` | `code` | `status` 
-:------ | ------ | ------ | -------
-/api | Status | 1 | 200 
-```JSON
-{"name":"api/status","message":"API está funcionando!","code":1,"status":200,"type":"yii\\web\\Application","data":true}
-```
-<br/><br/>
-## Visualização
-retorna os registros, o parametro `modulo` é obrigatório se estiver faltando ou não for autorizado vai ocorrer um erro.
+Alguns tópicos importantes para sobre a base da API para entender melhor o seu funcionamento:
 
-request | `name` | `code` | `status`|
-:------ | ------ | ------ | ------- |
-/api/view | Bad Request | 0 | 400 |
-/api/view?modulo=usuario | Forbiden | 0 | 403 |
-/api/view?modulo=noticia | View | 1 | 200 |
-/api/view?modulo=noticia&limit=5 | View | 1 | 200 |
+* [Cilo de Vida](https://www.yiiframework.com/doc/guide/2.0/pt-br/start-workflow)
+* [Extensões](https://www.yiiframework.com/doc/guide/2.0/pt-br/structure-extensions)
+* [Modulos](https://www.yiiframework.com/doc/guide/2.0/pt-br/structure-models)
+* [Controllers](https://www.yiiframework.com/doc/guide/2.0/pt-br/structure-controllers)
+* [Rotas](https://www.yiiframework.com/doc/guide/2.0/pt-br/runtime-routing)
+
+# Utilização #
+
+para utilizar a api deve ser fazer uma requisição `get` que pode ser configurado alguns parametros além dos filtros.
+
+## Parametros de Entrada ##
+| Parametro | Formato | Padrão | Descrição |
+| :-------- | ------- | ------ | :-------- | 
+| `modulo`| string | *(obrigatório)* | [Model](https://www.yiiframework.com/doc/guide/2.0/pt-br/structure-models) pretendido buscar informações|
+| `files` | boolean | `false` | Exibir arquivos vinculados ao modulo |
+| `page` | integer | `1` | [Pagina](https://www.yiiframework.com/doc/guide/2.0/pt-br/output-pagination) da requisição |
+| `limit` | integer `1` | Numero de registros por pagina |
+| `size` | string | `"mid_"` | [Tamanho das Imagens](#) |  
+| `sort` | string | `"id"` | [Ordenação dos Registros](#) |  
+| `id` | integer |  | Alias para [**ModelSearch[id]**](#) |  
 
 
-```JSON
-{"name":"Bad Request","message":"Parâmetros obrigatórios ausentes: modulo","code":0,"status":400,"type":"yii\\web\\BadRequestHttpException"}
-
-{"name":"Forbidden","message":"Não autorizado!","code":0,"status":403,"type":"yii\\web\\HttpException"}
-
-{"name":"Api/View","message":"Concluído com sucesso!","code":1,"status":200,"type":"yii\\web\\Application","data":[{"id":2356, ...}],"count":1}
-```
-
-### Ordenação
-por padrão os registros ficam em ordem por ID, mas é possivel escolher a ordenação com os atributos do modulo
-
-request | ordem |
-:------ | :---- | 
-/api/view?modulo=noticia&limit=10 | Ordenação padrão `DESC id` |
-/api/view?modulo=noticia&limit=10&sort=titulo | Titulo Crescente `ASC titulo` | 
-/api/view?modulo=noticia&limit=10&sort=-titulo | Titulo Decrescente `DESC titulo` | 
-/api/view?modulo=noticia&limit=10&sort=-data_publicacao | Data Decrescente `DESC data_publicacao` | 
-
-### Filtros 
-para estabelecer filtros dos registros basta adicionar o parametro ***Modulo*Search[*atributo*]**, onde **Modulo** é o nome do modulo iniciando de letra maiscula, e **atributo** é o campo a ser buscado
-
-request | filtro |
-:------ | :---- | 
-/api/view?modulo=noticia?NoticiaSearch[titulo]=Sexta+Feira | noticias que contem `sexta feira` no titulo |
-/api/view?modulo=noticia?NoticiaSearch[old_importado]=1 | apenas noticias antigas importadas |
-/api/view?modulo=noticia?NoticiaSearch[id]=555 | existe um alias de apenas `id`
-/api/view?modulo=noticia?NoticiaSearch[destaque]=1&NoticiaSearch[fonte_link]=crpsp | dois ou mais filtros
-
-
-<br/><br/>
-## Arquivos
-
-### Registros e Arquivos
-pode ser feita uma busca conjunta por arquivos e registros, apenas adicionando o paremtro **files=true** na requisição. 
-
-request |
-:------ | 
-/api/view?modulo=noticia?files=true |
-
-```JSON
-{"name":"Api/View","message":"Concluído com sucesso!","code":1,"status":200,"type":"yii\\web\\Application","data":[{"id":2356, ..., "files":[...]}],"count":1}
-```
-
-### Apenas arquivos
-**Parametros de Entrada:**
- * `size` (opcional, padrão é `thumb_`) tamanho das imagens (`original_`, `maior_` `media_`, `thumb_`)
- * `id` (obrigatório) registro
-
-request | `name` | `code` | `status` 
-:------ | ------ | ------ | -------
-/api/files?modulo=noticia&id=555 | Files | 1 | 200 
-/api/files?modulo=noticia&id=555&size=original_ | Files | 1 | 200 
-
-```JSON
-{"name":"Files","message":"Concluído com sucesso!","code":1,"status":200,"type":"yii\\web\\Application","data":[{"local":"arquivos","url":"https://crpsp.org/uploads/noticia/3820/original_VbWlnRBvaU3o6bgQUxTmW5toLwar3poW.png"}],"count":1}
-```
