@@ -46,6 +46,7 @@ para utilizar a api deve ser fazer uma requisição `get` que pode ser configura
 | `size` | string | `"mid_"` | [Tamanho das Imagens](#) |  
 | `sort` | string | `"id"` | [Ordenação dos Registros](#) |  
 | `id` | integer |  | Alias para [**ModelSearch[id]**](#) |  
+| `format` | string | `"json"` | [Formato de resposta](#formato-de-resposta) da API |
 | `suppress_response_code` | boolean | `false` | Suprimir status code e retornar Http Response 200 | 
 
 ### Observações ### 
@@ -68,6 +69,40 @@ para utilizar a api deve ser fazer uma requisição `get` que pode ser configura
 | `success` | boolean | Sucesso na requisição |  
 | `count` | integer | Quantidade de registros |  
 | `data` | mixed |  Dados obtidos | 
+
+## Formato de Resposta ##
+
+utilizando o parâmetro de entrada `format` pode escolher o modo de retorno da requisição diferente do padrão escolhido pelo projeto.
+
+request | code | Descrição | 
+:------ | ---- | :-------- | 
+/api?format=json | 200 | Json |
+/api?format=jsonp | 200 | Json with padding |
+/api?format=xml | 200 | Xml |
+/api?format=yaml | 200 | Yaml |
+/api?format=php | 200 | PHP Array |
+/api?format=txt | 415 | [Formato Inválido](#exemplo-de-formato-inválido)
+
+### Formatos Aceitos ###
+tipos de saída da api que podem ser utilizados
+| Json | Xml | Yaml | PHP |
+| ---- | --- | ---- | --- |
+| ![json_response](https://cdn.discordapp.com/attachments/268884978132058112/677244110389641218/7864970c-fc6b-4820-b1a5-ba3ab6dcc609.png) | ![xml_response](https://cdn.discordapp.com/attachments/268884978132058112/677244145152032788/2764a229-d0e7-4f5f-86dd-7f77bda131f2.png) | ![yaml_response](https://cdn.discordapp.com/attachments/268884978132058112/677244177859346446/784e8fcb-a8c6-4e58-a5dc-af003758d7fa.png) | ![php_response](https://cdn.discordapp.com/attachments/268884978132058112/677244212324073492/12d573e6-c863-492d-89e2-331be5a53ddc.png) |
+
+
+### Exemplo de Formato Inválido ###
+
+se for escolhido um formato inválido o erro sera exibido no formato padrão do projeto.
+```
+"success":false,
+"count":0,
+"data":{
+    "name":"Unsupported Media Type",
+    "message":"The requested response format is not supported: txt",
+    "code":0,
+    "status":415
+}
+```
 
 
 ## Requisições ##
